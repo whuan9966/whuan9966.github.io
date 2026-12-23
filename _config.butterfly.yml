@@ -168,9 +168,9 @@ subtitle:
   source: false
   # If you close the typewriter effect, the subtitle will only show the first line of sub
   sub:
-    - 记录思考与成长
-    - 把平凡的日子写下来
-    - 每一次坚持都算数
+    - 以劳动砺心，以实践求真
+    - 把每一次动手做扎实
+    - 记录我的劳动教育实践
 
 # Article layout on the homepage
 # 1: Cover on the left, info on the right
@@ -270,7 +270,7 @@ footer:
   copyright:
     enable: true
     version: true
-  custom_text: 以文字记录生活，以思考抵达远方。
+  custom_text: 以劳动砺心，以实践求真。
 
 # --------------------------------------
 # Aside Settings
@@ -290,7 +290,7 @@ aside:
     category: true
   card_author:
     enable: true
-    description: 一名热爱记录与思考的大学生，在这里写下观影、阅读与数据实践。
+    description: 数据科学与大数据技术专业学生，在这里记录劳动教育课程中的观影思考、数据清洗实践与成长。
     button:
       enable: true
       icon: fab fa-github
@@ -298,7 +298,7 @@ aside:
       link: https://github.com/whuan9966
   card_announcement:
     enable: true
-    content: 欢迎来到王欢的小站，愿你在这里有所收获。
+    content: 欢迎来到王欢的劳动纪实小站，一起看见劳动的价值。
   card_recent_post:
     enable: true
     # If set 0 will show all

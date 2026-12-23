@@ -3,10 +3,10 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: 王欢的博客
-subtitle: 记录思考与成长
-description: 王欢的个人博客，记录电影、阅读、数据与生活。
-keywords: 王欢,个人博客,Hexo,Butterfly,观后感,数据清洗,上海餐饮
+title: 王欢的劳动纪实
+subtitle: 以劳动砺心，以实践求真
+description: 王欢的劳动教育纪实博客，记录观影思考、Python 数据清洗实践与劳动成长。
+keywords: 劳动教育,劳动纪实,王欢,Hexo,Butterfly,观影记录,数据清洗,Python,上海餐饮
 author: 王欢
 language: zh-CN
 timezone: Asia/Shanghai

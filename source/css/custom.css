@@ -1,4 +1,4 @@
-/* 王欢的博客 - 自定义样式 */
+/* 王欢的劳动纪实 - 自定义样式 */
 :root {
   --wh-blue: #4e6bd8;
   --wh-purple: #7c5cc4;
@@ -176,4 +176,70 @@
 .avatar-img img:hover {
   transform: none !important;
   filter: drop-shadow(0 6px 14px rgba(78, 107, 216, 0.28));
+}
+
+/* 数据清洗实践文章：清洗前后 50 行样例表 */
+.sample-table {
+  margin: 0.9rem 0 0.5rem;
+  overflow-x: auto;
+}
+
+.sample-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.sample-table th,
+.sample-table td {
+  padding: 0.3rem 0.34rem;
+  text-align: center;
+  white-space: nowrap;
+  border: 1px solid rgba(128, 140, 160, 0.22);
+}
+
+.sample-table thead th {
+  background: rgba(78, 107, 216, 0.1);
+  font-weight: 600;
+  color: #3c4a86;
+}
+
+.sample-table tbody tr:nth-child(even) {
+  background: rgba(128, 140, 160, 0.06);
+}
+
+.sample-table td.idx {
+  color: #8a94a6;
+}
+
+.sample-table .ws {
+  color: #c98a2e;
+  font-weight: 700;
+}
+
+.sample-table .zero {
+  color: #c2453d;
+  font-weight: 700;
+}
+
+.sample-table .na {
+  color: #9aa3b2;
+}
+
+.sample-note {
+  font-size: 0.86rem;
+  color: #5d6878;
+  background: rgba(78, 107, 216, 0.07);
+  border-left: 3px solid rgba(78, 107, 216, 0.45);
+  border-radius: 4px;
+  padding: 0.55rem 0.8rem;
+  margin: 0.35rem 0 1.1rem;
+  line-height: 1.75;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sample-table thead th { color: #c6d2ff; }
+  .sample-note { color: #c9d2e3; }
 }
