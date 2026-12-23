@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#101a35"/>
+    <stop offset="45%" stop-color="#27345f"/>
+    <stop offset="78%" stop-color="#6b4a7a"/>
+    <stop offset="100%" stop-color="#d9846b"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="72%" cy="32%" r="55%">
+    <stop offset="0%" stop-color="#ffd9a0" stop-opacity="0.65"/>
+    <stop offset="45%" stop-color="#f09a7a" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#f09a7a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="wave1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0c142b" stop-opacity="0.1"/>
+    <stop offset="100%" stop-color="#090f20" stop-opacity="0.9"/>
+  </linearGradient>
+  <linearGradient id="wave2" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#7f6bb5" stop-opacity="0.0"/>
+    <stop offset="50%" stop-color="#b799e0" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#ffcf9e" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#glow)"/>
+<g fill="#ffffff" opacity="0.55">
+  <circle cx="130" cy="140" r="2.2"/><circle cx="310" cy="96" r="1.5"/><circle cx="505" cy="188" r="2"/><circle cx="700" cy="110" r="1.4"/><circle cx="890" cy="210" r="2.4"/><circle cx="1040" cy="120" r="1.6"/><circle cx="1210" cy="240" r="1.8"/><circle cx="1380" cy="110" r="2.1"/><circle cx="1500" cy="260" r="1.5"/><circle cx="420" cy="300" r="1.3"/><circle cx="790" cy="330" r="1.4"/><circle cx="1140" cy="360" r="1.2"/>
+</g>
+<g opacity="0.22" stroke="#ffffff" stroke-width="1" fill="none">
+  <circle cx="1230" cy="330" r="180"/><circle cx="1230" cy="330" r="260"/><circle cx="1230" cy="330" r="360"/>
+</g>
+<path d="M0 560 C 240 480, 420 620, 680 540 C 930 462, 1120 560, 1320 500 C 1450 462, 1540 480, 1600 500 L1600 900 L0 900 Z" fill="url(#wave2)"/>
+<path d="M0 640 C 260 560, 480 700, 760 620 C 1010 548, 1240 660, 1600 580 L1600 900 L0 900 Z" fill="url(#wave1)"/>
+<path d="M0 745 C 300 680, 560 790, 860 720 C 1120 660, 1360 760, 1600 700 L1600 900 L0 900 Z" fill="#070c1c" opacity="0.72"/>
+<!-- quiet book / page silhouette -->
+<g transform="translate(1120 560)" opacity="0.85">
+  <path d="M0 60 Q 80 20 160 56 Q 240 20 320 60 L320 190 Q 240 150 160 186 Q 80 150 0 190 Z" fill="#f7e9d7" opacity="0.9"/>
+  <path d="M160 56 L160 186" stroke="#c9a88a" stroke-width="2"/>
+  <path d="M24 84 Q 82 58 140 82 M24 108 Q 82 82 140 106 M24 132 Q 82 106 140 130" stroke="#b89a86" stroke-width="2.5" fill="none" opacity="0.7"/>
+  <path d="M180 82 Q 240 58 296 84 M180 106 Q 240 82 296 108 M180 130 Q 240 106 296 132" stroke="#b89a86" stroke-width="2.5" fill="none" opacity="0.7"/>
+</g>
+</svg>
