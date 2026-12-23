@@ -146,9 +146,9 @@ post_meta:
 # The top_img settings of home page
 # default: top img - full screen, site info - middle
 # The position of site info, eg: 300px/300em/300rem/10%
-index_site_info_top:
+index_site_info_top: 102px
 # The height of top_img, eg: 300px/300em/300rem
-index_top_img_height: 360px
+index_top_img_height: 300px
 
 # The subtitle on homepage
 subtitle:
