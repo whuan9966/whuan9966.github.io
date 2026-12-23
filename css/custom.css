@@ -293,3 +293,13 @@
 #page-header #post-meta time {
   color: rgba(255, 255, 255, 0.94);
 }
+
+/* 首页文章卡片：压缩封面高度，首屏可完整呈现更多文章标题 */
+#recent-posts .recent-post-item .post_cover {
+  height: 176px !important;
+}
+
+#recent-posts .recent-post-item .post_cover img {
+  height: 176px !important;
+  object-fit: cover;
+}
