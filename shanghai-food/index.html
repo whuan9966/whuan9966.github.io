@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="上海餐饮清洗后数据表：64028 条记录，支持搜索、筛选、排序与分页。">
+  <title>上海餐饮数据表 | 王欢的博客</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --blue: #4e6bd8;
+      --purple: #7c5cc4;
+      --coral: #e48a6b;
+      --teal: #1c8aa3;
+      --ink: #1f2638;
+      --muted: #6b7388;
+      --line: #e3e7f2;
+      --bg: #f5f7fc;
+      --card: #ffffff;
+      --shadow: 0 14px 40px rgba(34, 48, 92, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(78, 107, 216, 0.10), transparent 30rem),
+        radial-gradient(circle at 92% 12%, rgba(228, 138, 107, 0.10), transparent 28rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem clamp(1rem, 4vw, 3rem);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(227, 231, 242, 0.9);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blue), var(--purple) 55%, var(--coral));
+      box-shadow: 0 6px 14px rgba(78, 107, 216, 0.28);
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .top-links a {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4a5370;
+      background: #eef1fa;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .top-links a:hover { background: #e2e7f7; color: var(--blue); }
+
+    .top-links a.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 6px 16px rgba(78, 107, 216, 0.25);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: clamp(1rem, 3vw, 2rem) auto 0;
+      width: min(1240px, calc(100% - 2rem));
+      padding: clamp(1.8rem, 4.5vw, 3.4rem);
+      border-radius: 28px;
+      color: #fff;
+      background: linear-gradient(125deg, #101a35 0%, #27345f 45%, #6b4a7a 78%, #c46f5a 100%);
+      box-shadow: 0 24px 60px rgba(30, 42, 88, 0.22);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 380px; height: 380px;
+      right: -100px; top: -150px;
+      background: radial-gradient(circle, rgba(255, 220, 170, 0.42), transparent 66%);
+    }
+
+    .hero::after {
+      width: 520px; height: 520px;
+      left: 38%; bottom: -390px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 70px rgba(255, 255, 255, 0.035), 0 0 0 140px rgba(255, 255, 255, 0.025);
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4.5vw, 3.15rem);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    .hero p.lead {
+      max-width: 54rem;
+      margin: 0.9rem 0 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(0.95rem, 1.6vw, 1.06rem);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat {
+      min-width: 118px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat span {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.04em;
+    }
+
+    main {
+      width: min(1240px, calc(100% - 2rem));
+      margin: 1.2rem auto 3rem;
+    }
+
+    .note {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin: 1rem 0;
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      color: #4a4468;
+      background: #f1ecfb;
+      border: 1px solid #e3daf7;
+      font-size: 0.88rem;
+    }
+
+    .note b { color: #5d43a8; }
+
+    .panel {
+      margin-top: 1rem;
+      padding: clamp(1rem, 2vw, 1.4rem);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(227, 231, 242, 0.8);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(140px, 1fr)) auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      height: 42px;
+      padding: 0 0.8rem;
+      border: 1px solid #dfe4f0;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fbfcff;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(78, 107, 216, 0.14);
+    }
+
+    .ghost-btn {
+      height: 42px;
+      padding: 0 1rem;
+      border: 1px solid #dfe4f0;
+      border-radius: 11px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #4a5370;
+      background: #f7f9fe;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .ghost-btn:hover { background: #eef2fc; color: var(--blue); border-color: #c9d3ef; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 1.05rem 0 0.7rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .meta strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+    .tag-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: #f1f4fd;
+      color: #5b6590;
+      font-size: 0.78rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      padding: 0.8rem 0.75rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #4d5674;
+      background: #f3f6fd;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.62rem 0.75rem;
+      text-align: center;
+      border-bottom: 1px solid #eef1f8;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #fafbff; }
+    tbody tr:hover { background: #f0f4ff; }
+
+    td.cat { font-weight: 600; color: #3d4a78; }
+    td.idx { color: #9aa1b5; font-size: 0.82rem; }
+    td.reviews { font-weight: 700; color: var(--blue); }
+    td.price-zero { color: #a3a9ba; }
+    td.coord { color: #7e869e; font-size: 0.82rem; }
+
+    .pill {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      background: #eef2fc;
+      color: #4f5d8e;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .loading,
+    .empty {
+      padding: 3.2rem 1rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 0.8rem;
+      border-radius: 50%;
+      border: 3px solid #e4e8f5;
+      border-top-color: var(--blue);
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 1.15rem;
+    }
+
+    .pagination button {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 0.7rem;
+      border: 1px solid #dfe4f0;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4e5878;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pagination button:hover:not(:disabled):not(.active) {
+      border-color: #b9c6ee;
+      color: var(--blue);
+      background: #f5f8ff;
+    }
+
+    .pagination button.active {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 6px 16px rgba(78, 107, 216, 0.25);
+    }
+
+    .pagination button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .pagination .ellipsis {
+      padding: 0 0.25rem;
+      color: #9aa1b5;
+      user-select: none;
+    }
+
+    footer {
+      padding: 1.6rem 1rem 2.4rem;
+      text-align: center;
+      color: #8b92a8;
+      font-size: 0.82rem;
+    }
+
+    footer a { color: #5d6aa0; font-weight: 600; }
+
+    @media (max-width: 980px) {
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .field.search { grid-column: 1 / -1; }
+      .ghost-btn { width: 100%; }
+    }
+
+    @media (max-width: 620px) {
+      .topbar { padding: 0.7rem 1rem; }
+      .brand span.brand-text { display: none; }
+      .hero { border-radius: 20px; }
+      .controls { grid-template-columns: 1fr; }
+      .stat { flex: 1 1 calc(50% - 0.7rem); min-width: 0; }
+      .panel { border-radius: 16px; padding: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">王</span>
+      <span class="brand-text">王欢的博客 · 数据表</span>
+    </a>
+    <nav class="top-links" aria-label="快捷链接">
+      <a href="/">返回博客</a>
+      <a href="/archives/">文章归档</a>
+      <a class="primary" href="/downloads/shanghai_restaurant_cleaned.csv" download>下载 CSV</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Shanghai Restaurant Data</p>
+    <h1>上海餐饮数据表</h1>
+    <p class="lead">《上海餐饮_清洗后.csv》的在线浏览版。不需要安装任何软件，直接在浏览器里搜索、筛选、排序和翻页，查看全部 64,028 条记录。</p>
+    <div class="stats" aria-label="数据概览">
+      <div class="stat"><strong id="statRows">64,028</strong><span>条记录</span></div>
+      <div class="stat"><strong>28</strong><span>个餐饮类别</span></div>
+      <div class="stat"><strong>17</strong><span>个行政区</span></div>
+      <div class="stat"><strong>9</strong><span>个字段</span></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="note">
+      <span aria-hidden="true">💡</span>
+      <div><b>口径提示：</b>原表中的“人均消费 = 0”可能表示未标价或平台未收录，本页按原值展示，未做填充或删除。按人均消费筛选/排序时请留意这一口径。行政区与类别名称均保留原始表写法。</div>
+    </div>
+
+    <section class="panel" aria-label="数据筛选与表格">
+      <div class="controls">
+        <div class="field search">
+          <label for="q">关键词搜索</label>
+          <input id="q" type="search" placeholder="输入类别或行政区，例如：火锅、黄浦区" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="district">行政区</label>
+          <select id="district"><option value="">全部行政区</option></select>
+        </div>
+        <div class="field">
+          <label for="category">餐饮类别</label>
+          <select id="category"><option value="">全部类别</option></select>
+        </div>
+        <div class="field">
+          <label for="sort">排序方式</label>
+          <select id="sort">
+            <option value="default">原始顺序</option>
+            <option value="reviews_desc" selected>点评数：高 → 低</option>
+            <option value="price_desc">人均消费：高 → 低</option>
+            <option value="price_asc">人均消费：低 → 高</option>
+            <option value="taste_desc">口味评分：高 → 低</option>
+            <option value="env_desc">环境评分：高 → 低</option>
+            <option value="service_desc">服务评分：高 → 低</option>
+          </select>
+        </div>
+        <button type="button" class="ghost-btn" id="resetBtn">重置筛选</button>
+      </div>
+
+      <div class="meta">
+        <span id="resultInfo">正在加载数据…</span>
+        <span class="tag-hint" id="pageHint">每页 50 条</span>
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="上海餐饮数据表">
+          <thead>
+            <tr>
+              <th scope="col">序号</th>
+              <th scope="col">类别</th>
+              <th scope="col">行政区</th>
+              <th scope="col">点评数</th>
+              <th scope="col">口味</th>
+              <th scope="col">环境</th>
+              <th scope="col">服务</th>
+              <th scope="col">人均消费（元）</th>
+              <th scope="col">经度 Lng</th>
+              <th scope="col">纬度 Lat</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="10"><div class="loading"><div class="spinner"></div>正在加载 64,028 条数据（约 3.9 MB），请稍候…</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination" id="pagination" aria-label="分页导航"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>数据来源：《上海餐饮_清洗后.csv》 · 发布于 <a href="/">王欢的博客</a> · <a href="/2026/12/23/shanghai-restaurant-data/">阅读数据分析文章</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var DATA_URL = '../data/shanghai_restaurant.json';
+      var CSV_URL = '../downloads/shanghai_restaurant_cleaned.csv';
+      var PAGE_SIZE = 50;
+      var PAGE_WINDOW = 2;
+      var numberFmt = new Intl.NumberFormat('zh-CN');
+
+      var state = {
+        rows: [],
+        filtered: [],
+        page: 1,
+        sort: 'reviews_desc',
+        q: '',
+        district: '',
+        category: ''
+      };
+
+      var el = {
+        q: document.getElementById('q'),
+        district: document.getElementById('district'),
+        category: document.getElementById('category'),
+        sort: document.getElementById('sort'),
+        reset: document.getElementById('resetBtn'),
+        tbody: document.getElementById('tbody'),
+        info: document.getElementById('resultInfo'),
+        pageHint: document.getElementById('pageHint'),
+        pagination: document.getElementById('pagination'),
+        statRows: document.getElementById('statRows')
+      };
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      function formatPrice(value) {
+        return Number.isInteger(value) ? String(value) : value.toFixed(0);
+      }
+
+      function uniqueSorted(values) {
+        return Array.from(new Set(values)).sort(function (a, b) {
+          return a.localeCompare(b, 'zh-CN');
+        });
+      }
+
+      function populateSelects() {
+        var districts = uniqueSorted(state.rows.map(function (r) { return r.district; }));
+        var categories = uniqueSorted(state.rows.map(function (r) { return r.category; }));
+        el.district.innerHTML += districts.map(function (d) {
+          return '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>';
+        }).join('');
+        el.category.innerHTML += categories.map(function (c) {
+          return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+        }).join('');
+      }
+
+      function applyFilters() {
+        var q = state.q.trim().toLowerCase();
+        state.filtered = state.rows.filter(function (r) {
+          if (state.district && r.district !== state.district) return false;
+          if (state.category && r.category !== state.category) return false;
+          if (q) {
+            var haystack = (r.category + ' ' + r.district).toLowerCase();
+            if (haystack.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        var sort = state.sort;
+        if (sort !== 'default') {
+          var key = sort.replace(/_(asc|desc)$/, '');
+          var dir = /_asc$/.test(sort) ? 1 : -1;
+          state.filtered.sort(function (a, b) {
+            if (a[key] === b[key]) return a.index - b.index;
+            return (a[key] - b[key]) * dir;
+          });
+        } else {
+          state.filtered.sort(function (a, b) { return a.index - b.index; });
+        }
+
+        var maxPage = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+        if (state.page > maxPage) state.page = maxPage;
+        render();
+      }
+
+      function rowHtml(r, displayIndex) {
+        return '<tr>' +
+          '<td class="idx">' + displayIndex + '</td>' +
+          '<td class="cat">' + escapeHtml(r.category) + '</td>' +
+          '<td><span class="pill">' + escapeHtml(r.district) + '</span></td>' +
+          '<td class="reviews">' + numberFmt.format(r.reviews) + '</td>' +
+          '<td>' + r.taste.toFixed(1) + '</td>' +
+          '<td>' + r.env.toFixed(1) + '</td>' +
+          '<td>' + r.service.toFixed(1) + '</td>' +
+          '<td class="' + (r.price === 0 ? 'price-zero' : '') + '">' + formatPrice(r.price) + '</td>' +
+          '<td class="coord">' + r.lng.toFixed(6) + '</td>' +
+          '<td class="coord">' + r.lat.toFixed(6) + '</td>' +
+          '</tr>';
+      }
+
+      function render() {
+        var total = state.filtered.length;
+        var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        var start = (state.page - 1) * PAGE_SIZE;
+        var end = Math.min(start + PAGE_SIZE, total);
+
+        if (total === 0) {
+          el.tbody.innerHTML = '<tr><td colspan="10"><div class="empty">没有找到符合条件的数据，试试更换关键词或重置筛选。</div></td></tr>';
+          el.info.innerHTML = '共 <strong>0</strong> 条记录';
+          el.pageHint.textContent = '每页 50 条';
+          el.pagination.innerHTML = '';
+          return;
+        }
+
+        var html = '';
+        for (var i = start; i < end; i++) {
+          html += rowHtml(state.filtered[i], i + 1);
+        }
+        el.tbody.innerHTML = html;
+
+        el.info.innerHTML = '共 <strong>' + numberFmt.format(total) + '</strong> 条记录，当前显示第 <strong>' +
+          numberFmt.format(start + 1) + '</strong>–<strong>' + numberFmt.format(end) + '</strong> 条' +
+          (total !== state.rows.length ? '（已筛选）' : '');
+        el.pageHint.textContent = '第 ' + state.page + ' / ' + pages + ' 页 · 每页 50 条';
+
+        renderPagination(pages);
+      }
+
+      function renderPagination(pages) {
+        if (pages <= 1) {
+          el.pagination.innerHTML = '';
+          return;
+        }
+        var buttons = [];
+        buttons.push('<button type="button" data-page="' + (state.page - 1) + '"' + (state.page === 1 ? ' disabled' : '') + '>上一页</button>');
+
+        var first = Math.max(1, state.page - PAGE_WINDOW);
+        var last = Math.min(pages, state.page + PAGE_WINDOW);
+
+        if (first > 1) {
+          buttons.push('<button type="button" data-page="1">1</button>');
+          if (first > 2) buttons.push('<span class="ellipsis">…</span>');
+        }
+        for (var p = first; p <= last; p++) {
+          buttons.push('<button type="button" data-page="' + p + '"' + (p === state.page ? ' class="active" aria-current="page"' : '') + '>' + p + '</button>');
+        }
+        if (last < pages) {
+          if (last < pages - 1) buttons.push('<span class="ellipsis">…</span>');
+          buttons.push('<button type="button" data-page="' + pages + '">' + pages + '</button>');
+        }
+        buttons.push('<button type="button" data-page="' + (state.page + 1) + '"' + (state.page === pages ? ' disabled' : '') + '>下一页</button>');
+
+        el.pagination.innerHTML = buttons.join('');
+      }
+
+      function debounce(fn, delay) {
+        var timer = null;
+        return function () {
+          var args = arguments;
+          var self = this;
+          clearTimeout(timer);
+          timer = setTimeout(function () { fn.apply(self, args); }, delay);
+        };
+      }
+
+      el.q.addEventListener('input', debounce(function () {
+        state.q = el.q.value;
+        state.page = 1;
+        applyFilters();
+      }, 180));
+
+      el.district.addEventListener('change', function () {
+        state.district = el.district.value;
+        state.page = 1;
+        applyFilters();
+      });
+
+      el.category.addEventListener('change', function () {
+        state.category = el.category.value;
+        state.page = 1;
+        applyFilters();
+      });
+
+      el.sort.addEventListener('change', function () {
+        state.sort = el.sort.value;
+        state.page = 1;
+        applyFilters();
+      });
+
+      el.reset.addEventListener('click', function () {
+        el.q.value = '';
+        el.district.value = '';
+        el.category.value = '';
+        el.sort.value = 'reviews_desc';
+        state.q = '';
+        state.district = '';
+        state.category = '';
+        state.sort = 'reviews_desc';
+        state.page = 1;
+        applyFilters();
+      });
+
+      el.pagination.addEventListener('click', function (event) {
+        var btn = event.target.closest('button[data-page]');
+        if (!btn || btn.disabled) return;
+        var page = parseInt(btn.getAttribute('data-page'), 10);
+        if (!isFinite(page)) return;
+        var pages = Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+        page = Math.min(Math.max(1, page), pages);
+        if (page === state.page) return;
+        state.page = page;
+        render();
+        document.querySelector('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      fetch(DATA_URL)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          state.rows = data.rows.map(function (r, i) {
+            return {
+              index: i,
+              category: r[0],
+              district: r[1],
+              reviews: r[2],
+              taste: r[3],
+              env: r[4],
+              service: r[5],
+              price: r[6],
+              lng: r[7],
+              lat: r[8]
+            };
+          });
+          el.statRows.textContent = numberFmt.format(state.rows.length);
+          populateSelects();
+          applyFilters();
+        })
+        .catch(function (err) {
+          el.tbody.innerHTML = '<tr><td colspan="10"><div class="empty">数据加载失败：' + escapeHtml(err.message) +
+            '<br>请刷新页面重试，或直接下载 <a href="' + CSV_URL + '" style="color:#4e6bd8;font-weight:600">清洗后的 CSV 文件</a>。</div></td></tr>';
+          el.info.textContent = '数据加载失败';
+        });
+    })();
+  </script>
+</body>
+</html>

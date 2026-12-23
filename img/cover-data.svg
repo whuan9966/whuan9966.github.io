@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1630"/><stop offset="55%" stop-color="#1d3464"/><stop offset="100%" stop-color="#1c8aa3"/></linearGradient>
+  <radialGradient id="glow" cx="75%" cy="18%" r="55%"><stop offset="0%" stop-color="#7ef0ff" stop-opacity="0.55"/><stop offset="55%" stop-color="#37b6d6" stop-opacity="0.16"/><stop offset="100%" stop-color="#37b6d6" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#55d6e8" stop-opacity="0.35"/><stop offset="100%" stop-color="#b8f6ff" stop-opacity="0.95"/></linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/><rect width="800" height="500" fill="url(#glow)"/>
+<g opacity="0.2" stroke="#dff9ff" stroke-width="1"><path d="M0 400 H800 M0 330 H800 M0 260 H800 M0 190 H800 M0 120 H800"/><path d="M80 0 V500 M160 0 V500 M240 0 V500 M320 0 V500 M400 0 V500 M480 0 V500 M560 0 V500 M640 0 V500 M720 0 V500"/></g>
+<g fill="url(#bar)">
+<rect x="90" y="300" width="46" height="130" rx="6"/><rect x="166" y="250" width="46" height="180" rx="6"/><rect x="242" y="280" width="46" height="150" rx="6"/><rect x="318" y="200" width="46" height="230" rx="6"/><rect x="394" y="224" width="46" height="206" rx="6"/><rect x="470" y="160" width="46" height="270" rx="6"/><rect x="546" y="190" width="46" height="240" rx="6"/><rect x="622" y="120" width="46" height="310" rx="6"/>
+</g>
+<path d="M113 290 L189 236 L265 262 L341 184 L417 208 L493 142 L569 174 L645 104" fill="none" stroke="#fff4c9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<g fill="#fff4c9"><circle cx="113" cy="290" r="6"/><circle cx="189" cy="236" r="6"/><circle cx="265" cy="262" r="6"/><circle cx="341" cy="184" r="6"/><circle cx="417" cy="208" r="6"/><circle cx="493" cy="142" r="6"/><circle cx="569" cy="174" r="6"/><circle cx="645" cy="104" r="6"/></g>
+<!-- map pin constellation -->
+<g opacity="0.85">
+  <circle cx="690" cy="370" r="50" fill="#ffffff" opacity="0.08"/><path d="M690 330 C 668 330 652 347 652 368 C 652 398 690 428 690 428 C 690 428 728 398 728 368 C 728 347 712 330 690 330 Z" fill="none" stroke="#e9fcff" stroke-width="5"/><circle cx="690" cy="368" r="11" fill="#e9fcff"/>
+</g>
+<g fill="#ffffff" opacity="0.5"><circle cx="80" cy="90" r="2"/><circle cx="300" cy="70" r="1.4"/><circle cx="520" cy="100" r="1.8"/><circle cx="740" cy="250" r="1.5"/></g>
+</svg>

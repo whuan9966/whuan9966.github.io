@@ -1,0 +1,179 @@
+/* 王欢的博客 - 自定义样式 */
+:root {
+  --wh-blue: #4e6bd8;
+  --wh-purple: #7c5cc4;
+  --wh-coral: #e48a6b;
+  --wh-ink: #2a3142;
+  --wh-muted: #7a8196;
+}
+
+/* 首页头像与标题细节 */
+#site-title {
+  letter-spacing: 0.06em;
+  text-shadow: 0 4px 24px rgba(10, 18, 40, 0.45);
+}
+
+#site-subtitle {
+  text-shadow: 0 2px 12px rgba(10, 18, 40, 0.45);
+}
+
+/* 文章内表格：窄屏可横向滚动 */
+.post-content table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.post-content table th {
+  background: linear-gradient(135deg, rgba(78, 107, 216, 0.12), rgba(228, 138, 107, 0.12));
+  font-weight: 600;
+}
+
+.post-content table th,
+.post-content table td {
+  padding: 0.6rem 0.7rem;
+  text-align: center;
+  border-color: rgba(124, 92, 196, 0.16);
+}
+
+.post-content table tr:nth-child(even) {
+  background: rgba(78, 107, 216, 0.035);
+}
+
+/* 数据文章 - 条形图 */
+.data-bars {
+  margin: 1.2rem 0 1.6rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(78, 107, 216, 0.055);
+  border: 1px solid rgba(78, 107, 216, 0.13);
+}
+
+.data-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.55rem 0;
+  line-height: 1.4;
+}
+
+.data-bar-label {
+  flex: 0 0 5.2rem;
+  text-align: right;
+  font-size: 0.9rem;
+  color: var(--wh-ink);
+  white-space: nowrap;
+}
+
+.data-bar-track {
+  flex: 1 1 auto;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(124, 92, 196, 0.12);
+  overflow: hidden;
+}
+
+.data-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--wh-blue), var(--wh-purple) 55%, var(--wh-coral));
+  min-width: 4px;
+}
+
+.data-bar-value {
+  flex: 0 0 4.2rem;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--wh-muted);
+}
+
+/* 数据文章 - 提示框与下载按钮 */
+.data-callout {
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 4px solid var(--wh-purple);
+  border-radius: 0 12px 12px 0;
+  background: rgba(124, 92, 196, 0.07);
+  font-size: 0.95rem;
+}
+
+.data-callout strong {
+  color: var(--wh-purple);
+}
+
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1.4rem 0;
+}
+
+.data-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.62rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--wh-blue), var(--wh-purple));
+  box-shadow: 0 8px 20px rgba(78, 107, 216, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.data-actions a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(78, 107, 216, 0.32);
+}
+
+.data-actions a.data-actions-secondary {
+  background: linear-gradient(135deg, #2b9b8f, #1c8aa3);
+  box-shadow: 0 8px 20px rgba(28, 138, 163, 0.22);
+}
+
+[data-theme="dark"] .data-bar-label {
+  color: #e8eaf2;
+}
+
+[data-theme="dark"] .data-bars {
+  background: rgba(126, 148, 255, 0.08);
+  border-color: rgba(126, 148, 255, 0.16);
+}
+
+[data-theme="dark"] .data-callout {
+  background: rgba(160, 132, 255, 0.1);
+}
+
+[data-theme="dark"] .post-content table th {
+  background: rgba(126, 148, 255, 0.12);
+}
+
+@media screen and (max-width: 768px) {
+  .data-bars {
+    padding: 0.9rem 0.8rem;
+  }
+
+  .data-bar-label {
+    flex-basis: 4.2rem;
+    font-size: 0.82rem;
+  }
+
+  .data-bar-value {
+    flex-basis: 3.4rem;
+    font-size: 0.8rem;
+  }
+
+  .post-content table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* 避免头像旋转时产生歧义，改为轻微的悬停反馈 */
+.avatar-img img:hover {
+  transform: none !important;
+  filter: drop-shadow(0 6px 14px rgba(78, 107, 216, 0.28));
+}
