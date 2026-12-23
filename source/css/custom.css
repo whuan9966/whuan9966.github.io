@@ -243,3 +243,53 @@
   .sample-table thead th { color: #c6d2ff; }
   .sample-note { color: #c9d2e3; }
 }
+
+/* 文章页头图：加强底部渐变与文字阴影，保证标题、日期、分类清晰可读 */
+#page-header.post-bg::before {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 14, 30, 0.16) 0%,
+    rgba(8, 14, 30, 0.3) 42%,
+    rgba(8, 14, 30, 0.62) 78%,
+    rgba(8, 14, 30, 0.78) 100%
+  ) !important;
+}
+
+#page-header #post-info .post-title {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+#page-header #post-meta {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+}
+
+#page-header #post-meta .post-meta-label,
+#page-header #post-meta a,
+#page-header #post-meta time {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* 文章页头图：加强底部渐变与文字阴影，保证标题、日期、分类清晰可读 */
+#page-header.post-bg::before {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 14, 30, 0.16) 0%,
+    rgba(8, 14, 30, 0.3) 42%,
+    rgba(8, 14, 30, 0.62) 78%,
+    rgba(8, 14, 30, 0.78) 100%
+  ) !important;
+}
+
+#page-header #post-info .post-title {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+#page-header #post-meta {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+}
+
+#page-header #post-meta .post-meta-label,
+#page-header #post-meta a,
+#page-header #post-meta time {
+  color: rgba(255, 255, 255, 0.94);
+}
